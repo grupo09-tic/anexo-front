@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.json", // Herda os paths e outras configs da raiz!
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
+    /* As opções de target, module, etc., são herdadas da raiz.
+      Você pode sobrescrevê-las aqui se necessário para esta aplicação específica.
+    */
+  },
+  "include": ["src"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

@@ -1,0 +1,137 @@
+@reference "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* FUNCTIONAL FIXES                            */
+/* -------------------------------------------------------------------------- */
+
+/* 1. FORCE ON TOP: This makes it float above Modals */
+.react-datepicker-popper {
+  z-index: 9999 !important;
+  padding-top: 8px !important; /* Slight gap from input */
+}
+
+/* 2. FORCE FULL WIDTH: This makes it fill the Grid Column */
+.react-datepicker-wrapper,
+.react-datepicker__input-container {
+  display: block;
+  width: 100%;
+}
+
+/* 3. HIDE UGLY TRIANGLE: The little arrow on top usually breaks the aesthetic */
+.react-datepicker__triangle {
+  display: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* VISUAL POLISH                               */
+/* -------------------------------------------------------------------------- */
+
+/* Container */
+.react-datepicker {
+  @apply font-sans rounded-lg border border-gray-200 bg-white shadow-xl;
+  @apply dark:border-gray-700 dark:bg-gray-800 dark:shadow-2xl dark:shadow-black/50;
+  font-family: inherit;
+}
+
+/* Header (Month/Year) */
+.react-datepicker__header {
+  @apply rounded-t-lg border-b border-gray-100 bg-white pt-4 pb-2;
+  @apply dark:border-gray-700 dark:bg-gray-800;
+}
+
+.react-datepicker__current-month,
+.react-datepicker-time__header,
+.react-datepicker-year-header {
+  @apply mb-2 text-sm font-bold text-gray-900 capitalize;
+  @apply dark:text-gray-100;
+}
+
+/* Day Names (Mo, Tu, We...) */
+.react-datepicker__day-name {
+  @apply w-9 h-9 leading-9 text-xs font-medium text-gray-500 m-0.5;
+  @apply dark:text-gray-400;
+}
+
+/* The Days Grid */
+.react-datepicker__day {
+  @apply inline-flex items-center justify-center w-9 h-9 text-sm m-0.5 rounded-md transition-all duration-200;
+  @apply text-gray-700 hover:bg-gray-100;
+  @apply dark:text-gray-200 dark:hover:bg-gray-700;
+}
+
+/* Selected State (The pretty blue part) */
+.react-datepicker__day--selected,
+.react-datepicker__day--range-start,
+.react-datepicker__day--range-end,
+.react-datepicker__day--keyboard-selected {
+  @apply !bg-blue-600 !text-white !font-medium !shadow-md !shadow-blue-500/30;
+  @apply hover:!bg-blue-700 hover:!text-white;
+}
+
+/* Today's date (if not selected) */
+.react-datepicker__day--today:not(.react-datepicker__day--selected) {
+  @apply bg-gray-100 font-bold text-blue-600;
+  @apply dark:bg-gray-700 dark:text-blue-400;
+}
+
+/* Days outside current month */
+.react-datepicker__day--outside-month {
+  @apply text-gray-300 pointer-events-none;
+  @apply dark:text-gray-600;
+}
+
+/* Disabled days */
+.react-datepicker__day--disabled {
+  @apply text-gray-300 opacity-50 cursor-not-allowed hover:bg-transparent;
+  @apply dark:text-gray-600;
+}
+
+/* -------------------------------------------------------------------------- */
+/* NAVIGATION ARROWS                           */
+/* -------------------------------------------------------------------------- */
+
+.react-datepicker__navigation {
+  @apply top-3.5;
+}
+
+.react-datepicker__navigation--previous {
+  @apply left-2;
+}
+
+.react-datepicker__navigation--next {
+  @apply right-2;
+}
+
+.react-datepicker__navigation-icon::before {
+  @apply border-gray-400 transition-colors duration-200;
+  border-width: 2px 2px 0 0;
+  height: 8px;
+  width: 8px;
+  top: 10px;
+}
+
+.react-datepicker__navigation:hover .react-datepicker__navigation-icon::before {
+  @apply border-blue-600;
+}
+
+/* -------------------------------------------------------------------------- */
+/* TIME PICKER (If enabled)                    */
+/* -------------------------------------------------------------------------- */
+
+.react-datepicker__time-container {
+  @apply border-l border-gray-100 w-24;
+  @apply dark:border-gray-700;
+}
+
+.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box {
+  @apply w-full;
+}
+
+.react-datepicker__time-list-item {
+  @apply flex items-center justify-center h-8 text-xs;
+  @apply hover:bg-gray-100 dark:hover:bg-gray-700;
+}
+
+.react-datepicker__time-list-item--selected {
+  @apply !bg-blue-600 !text-white !font-bold;
+}

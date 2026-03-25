@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    /* Base Options: A serem herdadas por outros tsconfig.json */
+    "target": "ESNext",
+    "module": "ESNext",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "strict": true,
+    "noEmit": true, /* Importante: O tsconfig base não deve emitir arquivos */
+
+    /* Path Aliases para o Monorepo */
+    "baseUrl": ".",
+    "paths": {
+      "@front-end/common": ["./app/common/src"],
+      "@front-end/ui": ["./ui/src"],
+      "@anexotecnologia/shared": ["../back-end/packages/shared/src/index.ts"],
+      "@anexotecnologia/shared/*": ["../back-end/packages/shared/src/*"],
+      "@anexotecnologia/database": ["../back-end/packages/database/index.ts"]
+    }
+  }
+}

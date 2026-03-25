@@ -1,0 +1,50 @@
+{
+  "name": "front-end-monorepo",
+  "version": "1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "app",
+    "app/common",
+    "ui"
+  ],
+  "overrides": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-hook-form": "7.71.1",
+    "react-router-dom": "7.9.3",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3"
+  },
+  "scripts": {
+    "dev": "npm --workspace @front-end/app run dev",
+    "build": "npm run --workspaces --if-present build",
+    "clean": "rm -rf node_modules app/node_modules ui/node_modules app/common/node_modules package-lock.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "lint:focus": "eslint . --rule '@typescript-eslint/no-unused-vars: off' --rule '@typescript-eslint/no-explicit-any: off' --rule 'no-console: off'"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@tailwindcss/postcss": "^4.1.14",
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/jest": "^30.0.0",
+    "@types/node": "24.6.2",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@typescript-eslint/eslint-plugin": "^8.55.0",
+    "@typescript-eslint/parser": "^8.55.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "autoprefixer": "^10.4.19",
+    "eslint": "^9.39.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "jest": "^30.2.0",
+    "tailwindcss": "^4.1.18",
+    "ts-jest": "^29.4.6",
+    "typescript": "5.9.2",
+    "typescript-eslint": "^8.55.0",
+    "vite": "^7.1.8",
+    "vite-plugin-dts": "^4.5.4"
+  }
+}

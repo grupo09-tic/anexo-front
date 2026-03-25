@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.json", // Herda a configuração da raiz
+  "compilerOptions": {
+    "noEmit": false, // Diferente da raiz, este pacote pode precisar emitir tipos se publicado
+    "declaration": true, // Gera arquivos .d.ts
+    "declarationMap": true,
+    "emitDeclarationOnly": true, // Apenas gera os tipos, não o JS
+    "outDir": "dist",
+    "jsx": "react-jsx",
+    "types": [
+      "vite/client",
+      "node",
+      "jest"
+    ]
+  },
+  "include": ["src"]
+}
